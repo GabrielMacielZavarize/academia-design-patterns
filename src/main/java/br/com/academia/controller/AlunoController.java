@@ -26,7 +26,7 @@ public class AlunoController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Aluno matricular(@RequestBody MatriculaRequest request) {
-        return alunoService.matricular(request.nome(), request.email(), request.plano());
+        return alunoService.matricular(request.nome(), request.email(), request.plano(), Boolean.TRUE.equals(request.personal()));
     }
 
     @GetMapping
@@ -35,6 +35,6 @@ public class AlunoController {
     }
 
     // Campos recebidos no JSON da matrícula.
-    public record MatriculaRequest(String nome, String email, String plano) {
+    public record MatriculaRequest(String nome, String email, String plano, Boolean personal) {
     }
 }

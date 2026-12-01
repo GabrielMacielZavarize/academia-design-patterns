@@ -32,7 +32,12 @@ public class AlunoService {
         this.diretorPlanos = diretorPlanos;
     }
 
+    // Atalho: matrícula sem personal
     public Aluno matricular(String nome, String email, String nomePlano) {
+        return matricular(nome, email, nomePlano, false);
+    }
+
+    public Aluno matricular(String nome, String email, String nomePlano, boolean comPersonal) {
         if (nome == null || nome.isBlank()) {
             throw new IllegalArgumentException("O nome do aluno é obrigatório.");
         }
@@ -43,6 +48,11 @@ public class AlunoService {
         // Não cria plano: pega um plano pronto do DiretorPlanos (Builder)
         Plano plano = diretorPlanos.buscarPorNome(nomePlano)
                 .orElseThrow(() -> new IllegalArgumentException("Plano não encontrado: " + nomePlano));
+
+       
+        if (comPersonal) {
+            plano = diretorPlanos.adicionarPersonal(plano);
+        }
 
         Aluno aluno = new Aluno(proximoId.getAndIncrement(), nome, email, plano);
         alunos.put(aluno.getId(), aluno);

@@ -13,15 +13,17 @@ public class Plano {
     private final int duracaoMeses;
     private final List<String> modalidades;
     private final boolean horarioLivre;
+    private final boolean personalIncluso;
 
    
     public Plano(PlanoBuilder builder) {
         this.nome = builder.getNome();
-        this.valorMensal = builder.getValorMensal();
+        this.valorMensal = builder.getValorFinal();
         this.duracaoMeses = builder.getDuracaoMeses();
         
         this.modalidades = List.copyOf(builder.getModalidades());
         this.horarioLivre = builder.isHorarioLivre();
+        this.personalIncluso = builder.isPersonalIncluso();
     }
 
     public String getNome() {
@@ -44,11 +46,16 @@ public class Plano {
         return horarioLivre;
     }
 
+    public boolean isPersonalIncluso() {
+        return personalIncluso;
+    }
+
     @Override
     public String toString() {
         return "Plano{nome='" + nome + "', valorMensal=" + valorMensal
                 + ", duracaoMeses=" + duracaoMeses
                 + ", modalidades=" + modalidades
-                + ", horarioLivre=" + horarioLivre + "}";
+                + ", horarioLivre=" + horarioLivre
+                + ", personalIncluso=" + personalIncluso + "}";
     }
 }

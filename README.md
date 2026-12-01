@@ -218,10 +218,58 @@ Para adicionar uma nova notificação, basta criar uma nova classe `@Component` 
 
 ## 8. Parte 2: Extensão dos patterns (equipe extensora)
 
-**Equipe extensora:**
+Esta seção registra a extensão feita sobre o projeto original, criado pela equipe dona (veja as seções 6 e 7, mantidas sem alteração).
+
+### Equipe extensora
 
 | Integrante | Contribuição |
 |---|---|
-| João Vitor Pereira | Extensão dos patterns Builder e Observer (descrição detalhada abaixo) |
+| João Vitor Pereira | Personal como adicional opcional: passo novo no `PlanoBuilder`, método `adicionarPersonal` no `DiretorPlanos`, campo `personal` na matrícula (`AlunoService` e `AlunoController`) e novo observador `NotificacaoPersonal` |
 
-**Extensão proposta:** _a definir (será descrita aqui conforme a implementação avançar)._
+### Extensão proposta
+
+Personal trainer como **adicional opcional** de valor fixo (R$ 120,00 por mês), que pode ser contratado em qualquer plano (Mensal, Trimestral ou Anual). Quando um aluno com personal faz check-in, o personal é avisado.
+
+| Plano | Sem personal | Com personal |
+|---|---:|---:|
+| Mensal | R$ 99,90 | R$ 219,90 |
+| Trimestral | R$ 89,90 | R$ 209,90 |
+| Anual | R$ 79,90 | R$ 199,90 |
+
+### Como cada pattern foi estendido
+
+**Builder**
+- `PlanoBuilder` ganhou o passo opcional `personalIncluso(boolean)` (padrão `false`). O valor fixo do personal é somado à mensalidade em `getValorFinal()`, usado pelo construtor do `Plano`. A regra de preço fica em um único lugar.
+- `Plano` ganhou o atributo `personalIncluso` e continua imutável.
+- `DiretorPlanos` ganhou `adicionarPersonal(Plano)`, que monta a variação "<plano> com Personal" a partir de qualquer plano base, sem alterar o plano original.
+
+**Observer**
+- Nova classe `NotificacaoPersonal`, que implementa `ObservadorCheckIn` e é registrada automaticamente no `PublicadorCheckIn` pelo Spring (`@Component`). Ela só imprime o aviso se o plano do aluno incluir personal.
+- `CheckInService` e `PublicadorCheckIn` não foram alterados: o serviço continua sem conhecer as notificações concretas.
+
+### Decisões e refatorações
+
+- `AlunoService.matricular` ganhou o parâmetro `comPersonal`, e o `MatriculaRequest` ganhou o campo opcional `personal`. Se ele não vier no JSON, é tratado como `false`, então as matrículas sem personal continuam funcionando como antes.
+- O personal é um adicional (e não um plano separado) para valer em qualquer plano sem multiplicar o número de receitas no `DiretorPlanos`.
+- A lista `planosDisponiveis()` continua com os três planos base; o personal é escolhido na matrícula.
+
+### Como testar
+
+1. Suba a aplicação: `./mvnw spring-boot:run` (Java 21; no PowerShell use `.\mvnw.cmd spring-boot:run`).
+2. Matricule um aluno com personal:
+
+```sh
+curl -i -X POST http://localhost:8080/alunos -H "Content-Type: application/json" \
+  -d '{"nome":"Bruno Lima","email":"bruno@example.com","plano":"Mensal","personal":true}'
+```
+
+A resposta traz o plano `Mensal com Personal`, com `personalIncluso: true` e `valorMensal` 219.90.
+
+3. Registre o check-in do aluno (troque `1` pelo `id` retornado):
+
+```sh
+curl -i -X POST http://localhost:8080/alunos/1/checkins
+```
+
+4. No terminal da aplicação aparecem as mensagens `[Aluno]`, `[Recepção]` e `[Personal]`. Para um aluno matriculado **sem** `personal`, a linha `[Personal]` não aparece.
+

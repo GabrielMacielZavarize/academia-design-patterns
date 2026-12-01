@@ -45,13 +45,13 @@ public class DiretorPlanos {
                 .build();
     }
 
-    Public Plano adicionarPersonal(Plano base) {
+    public Plano adicionarPersonal(Plano base) {
         if (base.isPersonalIncluso()) {
-            throw new IllegalStateException("O plano " + base.getNome() + " já inclui personal.");
+            throw new IllegalArgumentException("O plano " + base.getNome() + " já inclui personal.");
         }
         PlanoBuilder builder = new PlanoBuilder()
                 .nome(base.getNome() + " com Personal")
-                .valorMensal(base.getValorMensal().add(PlanoBuilder.VALOR_PERSONAL))
+                .valorMensal(base.getValorMensal())
                 .duracaoMeses(base.getDuracaoMeses())
                 .horarioLivre(base.isHorarioLivre())
                 .personalIncluso(true);

@@ -18,7 +18,7 @@ public class Plano {
    
     public Plano(PlanoBuilder builder) {
         this.nome = builder.getNome();
-        this.valorMensal = builder.getValorMensal();
+        this.valorMensal = builder.getValorFinal();
         this.duracaoMeses = builder.getDuracaoMeses();
         
         this.modalidades = List.copyOf(builder.getModalidades());

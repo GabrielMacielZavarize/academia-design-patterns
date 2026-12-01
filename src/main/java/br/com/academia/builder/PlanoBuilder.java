@@ -11,7 +11,7 @@ public class PlanoBuilder {
     public static final BigDecimal VALOR_PERSONAL = new BigDecimal("120.00");
 
 
-    private String nome;
+    private String nome;    
     private BigDecimal valorMensal;
     private int duracaoMeses;
     private final List<String> modalidades = new ArrayList<>();
@@ -71,8 +71,8 @@ public class PlanoBuilder {
         return nome;
     }
 
-    public BigDecimal getValorMensal() {
-        return valorMensal;
+    public BigDecimal getValorFinal() {
+        return personalIncluso ? valorMensal.add(VALOR_PERSONAL) : valorMensal;
     }
 
     public int getDuracaoMeses() {

@@ -45,6 +45,21 @@ public class DiretorPlanos {
                 .build();
     }
 
+    Public Plano adicionarPersonal(Plano base) {
+        if (base.isPersonalIncluso()) {
+            throw new IllegalStateException("O plano " + base.getNome() + " já inclui personal.");
+        }
+        PlanoBuilder builder = new PlanoBuilder()
+                .nome(base.getNome() + " com Personal")
+                .valorMensal(base.getValorMensal().add(PlanoBuilder.VALOR_PERSONAL))
+                .duracaoMeses(base.getDuracaoMeses())
+                .horarioLivre(base.isHorarioLivre())
+                .personalIncluso(true);
+        base.getModalidades().forEach(builder::modalidade);
+        return builder.build();
+    }
+
+
    
     public List<Plano> planosDisponiveis() {
         return List.of(

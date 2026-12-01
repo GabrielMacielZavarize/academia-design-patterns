@@ -8,11 +8,15 @@ import br.com.academia.model.Plano;
 
 public class PlanoBuilder {
 
+    public static final BigDecimal VALOR_PERSONAL = new BigDecimal("120.00");
+
+
     private String nome;
     private BigDecimal valorMensal;
     private int duracaoMeses;
     private final List<String> modalidades = new ArrayList<>();
     private boolean horarioLivre = false; // opcional: padrão é false
+    private boolean personalIncluso = false; // opcional: padrão é false
 
     public PlanoBuilder nome(String nome) {
         this.nome = nome;
@@ -37,6 +41,11 @@ public class PlanoBuilder {
 
     public PlanoBuilder horarioLivre(boolean horarioLivre) {
         this.horarioLivre = horarioLivre;
+        return this;
+    }
+
+    public PlanoBuilder personalIncluso(boolean personalIncluso) {
+        this.personalIncluso = personalIncluso;
         return this;
     }
 
@@ -76,5 +85,9 @@ public class PlanoBuilder {
 
     public boolean isHorarioLivre() {
         return horarioLivre;
+    }
+
+    public boolean isPersonalIncluso() {
+        return personalIncluso;
     }
 }
